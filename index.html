@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI English Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 h-screen flex flex-col font-sans text-slate-100 overflow-hidden">
+
+    <div id="home-screen" class="fixed inset-0 bg-slate-950 flex flex-col items-center justify-center p-6 z-50 transition-all duration-500">
+        <div class="max-w-md w-full text-center space-y-8">
+            <div class="space-y-3">
+                <div class="text-7xl animate-bounce">🤖✨</div>
+                <h1 class="text-4xl font-black tracking-tight bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent">
+                    AI English Companion
+                </h1>
+                <p class="text-slate-400 text-sm">クリックするだけで、いつでも英会話スタート</p>
+            </div>
+            <button id="start-btn" class="w-full bg-gradient-to-r from-blue-600 to-teal-500 hover:from-blue-500 hover:to-teal-400 text-white font-bold py-4 px-6 rounded-xl shadow-xl shadow-blue-600/20 active:scale-[0.98] transition-all text-lg">
+                チャットを始める 🚀
+            </button>
+        </div>
+    </div>
+
+    <header class="bg-slate-800 border-b border-slate-700 p-4 text-center shadow-md">
+        <h1 class="text-lg font-bold tracking-wide">🤖 AI English Companion</h1>
+    </header>
+
+    <div class="flex-1 flex overflow-hidden w-full">
+
+        <aside class="w-64 bg-slate-950 border-r border-slate-800 p-4 flex flex-col gap-2 shrink-0">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-2 mb-2">メニュー</div>
+            <button id="menu-free" class="w-full bg-blue-600 text-white font-bold p-3 rounded-xl flex items-center gap-3 transition">
+                <span class="text-xl">💬</span>
+                <span class="text-sm">フリートーク</span>
+            </button>
+            <button id="menu-mission" class="w-full bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 font-bold p-3 rounded-xl flex items-center gap-3 transition">
+                <span class="text-xl">🎯</span>
+                <span class="text-sm">ミッション</span>
+            </button>
+            <button id="menu-score" class="w-full bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 font-bold p-3 rounded-xl flex items-center gap-3 transition">
+                <span class="text-xl">📊</span>
+                <span class="text-sm">成績を見る</span>
+            </button>
+        </aside>
+
+        <main class="flex-1 flex flex-col bg-slate-900 overflow-hidden relative w-full">
+            
+            <div id="content-free" class="flex-1 flex flex-col overflow-hidden w-full">
+                <div id="chat-header" class="bg-slate-800 border-b border-slate-700 px-6 py-3 flex items-center gap-3 shrink-0">
+                    <span id="chat-mode-icon" class="text-xl">💬</span>
+                    <div>
+                        <h2 id="chat-mode-title" class="font-bold text-white text-sm">FREE TALK</h2>
+                        <p id="chat-mode-desc" class="text-xs text-slate-400">自由に英語でチャットしてみよう！</p>
+                    </div>
+                </div>
+
+                <div id="chat-box" class="flex-1 p-6 overflow-y-auto space-y-4 max-w-3xl w-full mx-auto">
+                    <div class="flex gap-3 items-start">
+                        <div class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-sm shadow">🤖</div>
+                        <div class="bg-slate-800 border border-slate-700 p-3.5 rounded-2xl rounded-tl-none shadow-sm max-w-[80%] text-slate-200 leading-relaxed">
+                            Alright! Let's practice English! Talk to me about whatever you like!
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="bg-slate-800 border-t border-slate-700 p-4 shrink-0">
+                    <div class="max-w-3xl w-full mx-auto flex gap-3 items-center">
+                        <input id="user-input" type="text" placeholder="英語で話しかけてみてね..." 
+                               class="flex-1 bg-slate-700 border border-slate-600 rounded-xl px-4 py-3 text-slate-100 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition">
+                        
+                        <button id="translate-btn" class="hidden bg-amber-600 hover:bg-amber-500 text-white px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap flex flex-col items-center justify-center min-w-[90px] h-[46px] shrink-0 shadow-lg">
+                            <span>💡 翻訳する</span>
+                            <span id="translate-count" class="text-[10px] opacity-80">(残り 3回)</span>
+                        </button>
+
+                        <button id="send-btn" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-blue-500 active:scale-95 transition shadow-lg whitespace-nowrap h-[46px] shrink-0">
+                            送信
+                        </button>
+                    </div>
+                </footer>
+
+                <div id="clear-screen" class="hidden absolute inset-0 bg-slate-950/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-50">
+                    <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl max-w-sm w-full space-y-6 shadow-2xl">
+                        <div class="text-6xl">🏆</div>
+                        <div class="space-y-1">
+                            <h3 class="text-2xl font-black text-slate-100">MISSION CLEAR!</h3>
+                            <p id="clear-situation-title" class="text-xs text-blue-400 font-bold tracking-wider uppercase">MODE</p>
+                        </div>
+                        <div class="relative w-36 h-36 mx-auto flex items-center justify-center bg-slate-950 rounded-full border-4 border-blue-500 shadow-inner">
+                            <span id="clear-score-num" class="text-5xl font-black text-amber-400">0</span>
+                            <span class="text-xs text-slate-500 absolute bottom-4">/ 100 pts</span>                    
+                        </div>
+                        <p id="clear-comment" class="text-sm text-slate-300 px-2 leading-relaxed">素晴らしい英会話でした！！</p>
+                        <button id="clear-close-btn" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-6 rounded-xl transition active:scale-95 shadow-lg">
+                            ミッション選択へ
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-mission" class="flex-1 p-6 max-w-2xl w-full mx-auto space-y-6 hidden overflow-y-auto">
+                <div class="space-y-1">
+                    <h2 class="text-xl font-black text-slate-200 flex items-center gap-2">🎯 ミッションを選択</h2>
+                    <p class="text-xs text-slate-400">挑戦したいシチュエーションを選んでチャットを開始しよう！</p>
+                </div>
+                <div class="grid grid-cols-1 gap-3">
+                    <button class="mission-card w-full p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-blue-500 text-left flex items-center gap-4 transition active:scale-[0.99]" data-situation="cafe">
+                        <span class="text-3xl p-2 bg-slate-900 rounded-lg shrink-0">☕</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm text-slate-200">カフェで注文せよ！</div>
+                            <div class="text-xs text-slate-500 mt-0.5 truncate">店員さんに好みのコーヒーをカスタムして注文してみよう。</div>
+                        </div>
+                        <span class="text-slate-600 text-xs font-bold shrink-0">▶ START</span>
+                    </button>
+                    <button class="mission-card w-full p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-emerald-500 text-left flex items-center gap-4 transition active:scale-[0.99]" data-situation="immigration">
+                        <span class="text-3xl p-2 bg-slate-900 rounded-lg shrink-0">✈️</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm text-slate-200">ドキドキの入国審査！</div>
+                            <div class="text-xs text-slate-500 mt-0.5 truncate">海外の空港に到着！旅の目的や滞在先を英語で答えよう。</div>
+                        </div>
+                        <span class="text-slate-600 text-xs font-bold shrink-0">▶ START</span>
+                    </button>
+                    <button class="mission-card w-full p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-yellow-500 text-left flex items-center gap-4 transition active:scale-[0.99]" data-situation="direction">
+                        <span class="text-3xl p-2 bg-slate-900 rounded-lg shrink-0">🗺️</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm text-slate-200">迷子の子をたすけろ！道案内！</div>
+                            <div class="text-xs text-slate-500 mt-0.5 truncate">街中で外国人観光客に駅の行き方を聞かれた！親切に教えてあげよう。</div>
+                        </div>
+                        <span class="text-slate-600 text-xs font-bold shrink-0">▶ START</span>
+                    </button>
+                    <button class="mission-card w-full p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-red-500 text-left flex items-center gap-4 transition active:scale-[0.99]" data-situation="lunch">
+                        <span class="text-3xl p-2 bg-slate-900 rounded-lg shrink-0">🍔</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm text-slate-200">お昼ご飯を注文！</div>
+                            <div class="text-xs text-slate-500 mt-0.5 truncate">お昼ご飯の時間だ！食べたいものを英語で注文をしてみよう。</div>
+                        </div>
+                        <span class="text-slate-600 text-xs font-bold shrink-0">▶ START</span>
+                    </button>
+                    <button class="mission-card w-full p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-pink-500 text-left flex items-center gap-4 transition active:scale-[0.99]" data-situation="shopping">
+                        <span class="text-3xl p-2 bg-slate-900 rounded-lg shrink-0">👔</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm text-slate-200">服屋さんでお買い物！</div>
+                            <div class="text-xs text-slate-500 mt-0.5 truncate">店員がガツガツ来る！上手にあしらおう。</div>
+                        </div>
+                        <span class="text-slate-600 text-xs font-bold shrink-0">▶ START</span>
+                    </button>
+                    <button class="mission-card w-full p-4 rounded-xl bg-slate-950 border border-slate-800 hover:border-orange-500 text-left flex items-center gap-4 transition active:scale-[0.99]" data-situation="hospital">
+                        <span class="text-3xl p-2 bg-slate-900 rounded-lg shrink-0">🏥</span>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-bold text-sm text-slate-200">病院で診察！</div>
+                            <div class="text-xs text-slate-500 mt-0.5 truncate">病院に通院する！症状を英語で説明してみよう。</div>
+                        </div>
+                        <span class="text-slate-600 text-xs font-bold shrink-0">▶ START</span>
+                    </button>
+                </div>
+            </div> 
+
+            <div id="content-score" class="flex-1 p-6 max-w-2xl w-full mx-auto space-y-6 hidden overflow-y-auto">
+                <h2 class="text-xl font-bold text-slate-200 flex items-center gap-2">📊 あなたの学習成績</h2>
+                
+                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl text-center space-y-2">
+                    <div class="text-sm text-slate-500">🏆 総合最高スコア</div>
+                    <div class="text-4xl font-black text-amber-400"><span id="total-best-score">0</span> <span class="text-sm text-slate-400">/ 100 点</span></div>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3">
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-2 mb-1">ミッション別ハイスコア</div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-3 bg-slate-900 rounded-xl border border-slate-800/50">
+                            <span class="text-sm text-slate-300 flex items-center gap-2">☕ カフェで注文せよ！</span>
+                            <span class="text-sm font-bold text-amber-400"><span id="high-score-cafe">0</span> <span class="text-xs text-slate-500 font-normal">pts</span></span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-900 rounded-xl border border-slate-800/50">
+                            <span class="text-sm text-slate-300 flex items-center gap-2">✈️ ドキドキの入国審査！</span>
+                            <span class="text-sm font-bold text-amber-400"><span id="high-score-immigration">0</span> <span class="text-xs text-slate-500 font-normal">pts</span></span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-900 rounded-xl border border-slate-800/50">
+                            <span class="text-sm text-slate-300 flex items-center gap-2">🗺️ 迷子の道案内！</span>
+                            <span class="text-sm font-bold text-amber-400"><span id="high-score-direction">0</span> <span class="text-xs text-slate-500 font-normal">pts</span></span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-900 rounded-xl border border-slate-800/50">
+                            <span class="text-sm text-slate-300 flex items-center gap-2">🍔 お昼ご飯を注文！</span>
+                            <span class="text-sm font-bold text-amber-400"><span id="high-score-lunch">0</span> <span class="text-xs text-slate-500 font-normal">pts</span></span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-900 rounded-xl border border-slate-800/50">
+                            <span class="text-sm text-slate-300 flex items-center gap-2">👔 服屋さんでお買い物！</span>
+                            <span class="text-sm font-bold text-amber-400"><span id="high-score-shopping">0</span> <span class="text-xs text-slate-500 font-normal">pts</span></span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-900 rounded-xl border border-slate-800/50">
+                            <span class="text-sm text-slate-300 flex items-center gap-2">🏥 病院で診察！</span>
+                            <span class="text-sm font-bold text-amber-400"><span id="high-score-hospital">0</span> <span class="text-xs text-slate-500 font-normal">pts</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+
+        </main>
+    </div>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
