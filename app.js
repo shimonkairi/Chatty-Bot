@@ -2,7 +2,8 @@ import { GoogleGenAI } from "https://esm.run/@google/genai";
 
 const homeScreen = document.getElementById('home-screen');
 const startBtn = document.getElementById('start-btn');
-const ai = new GoogleGenAI({ apiKey: import.meta.env.VITE_GEMINI_API_KEY || "" });
+const apiKey = (typeof process !== 'undefined' && process.env?.VITE_GEMINI_API_KEY) || "";
+const ai = new GoogleGenAI({ apiKey: apiKey });
 const chatBox = document.getElementById('chat-box');
 const userInput = document.getElementById('user-input');
 const sendBtn = document.getElementById('send-btn');
